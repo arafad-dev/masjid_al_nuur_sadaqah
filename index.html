@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masjid Al-Nuur — Mashruuca Ballaarinta</title>
+<meta name="description" content="Ka qeyb qaado ballaarinta Masjid Al-Nuur — waxaan doonaynaa in laga dhigo laba dabaq oo dhererna lagu daro.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Amiri', 'serif'],
+          body: ['Manrope', 'sans-serif'],
+        },
+        colors: {
+          brown: {
+            50:  '#FBF6F0',
+            100: '#F3E7D8',
+            200: '#E4CCA9',
+            300: '#D0A876',
+            400: '#B4834E',
+            500: '#8F5E33',
+            600: '#6B3A1E',
+            700: '#54301C',
+            800: '#3D2413',
+            900: '#2A180D',
+          },
+          ink: '#241609',
+          paper: '#FFFDFB',
+          night: '#0D0B09',
+          panel: '#171310',
+        },
+        boxShadow: {
+          soft: '0 1px 2px rgba(42,24,13,0.06), 0 8px 24px -8px rgba(42,24,13,0.15)',
+          softDark: '0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -8px rgba(0,0,0,0.6)',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --arch-bg: #FFFDFB;
+  }
+  html.dark{
+    --arch-bg: #0D0B09;
+  }
+  * { scroll-behavior: smooth; }
+  body { font-family: 'Manrope', sans-serif; }
+  h1,h2,h3, .font-display { font-family: 'Amiri', serif; }
+
+  /* Dome-skyline scalloped divider — signature motif echoing a row of mosque domes */
+  .dome-divider{
+    height: 26px;
+    width: 100%;
+    background-image: radial-gradient(circle at 16px 0px, transparent 15px, var(--arch-bg) 16px);
+    background-size: 32px 26px;
+    background-repeat: repeat-x;
+    background-position: top center;
+  }
+  .dome-divider.flip{
+    transform: scaleY(-1);
+  }
+
+  /* Pointed-arch card top, used for donation & progress cards */
+  .arch-card{
+    border-radius: 999px 999px 20px 20px / 90px 90px 20px 20px;
+  }
+
+  .arch-frame{
+    border-radius: 50% 50% 8px 8px / 34% 34% 8px 8px;
+  }
+
+  .donor-scroll::-webkit-scrollbar{ width: 6px; }
+  .donor-scroll::-webkit-scrollbar-thumb{ background: rgba(139,94,51,0.35); border-radius: 999px; }
+
+  @keyframes rise {
+    from { transform: translateY(14px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .rise { animation: rise 0.6s ease both; }
+
+  input:focus, textarea:focus, button:focus-visible {
+    outline: 2px solid #B4834E;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .rise { animation: none; }
+    * { scroll-behavior: auto; }
+  }
+</style>
+</head>
+
+<body class="bg-paper dark:bg-night text-ink dark:text-brown-100 font-body transition-colors duration-300">
+
+<!-- ===================== HEADER ===================== -->
+<header class="sticky top-0 z-40 bg-paper/90 dark:bg-night/90 backdrop-blur border-b border-brown-200/60 dark:border-brown-800/60">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5">
+      <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 3C13 9 13 15 13 15V33H27V15C27 15 27 9 20 3Z" class="fill-brown-600 dark:fill-brown-300"/>
+        <rect x="18.4" y="0" width="3.2" height="6" class="fill-brown-600 dark:fill-brown-300"/>
+        <circle cx="20" cy="2" r="1.6" class="fill-brown-400"/>
+      </svg>
+      <span class="font-display text-lg sm:text-xl font-bold tracking-tight">Masjid Al-Nuur</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-brown-700 dark:text-brown-200">
+      <a href="#mashruuca" class="hover:text-brown-500 dark:hover:text-brown-50 transition-colors">Mashruuca</a>
+      <a href="#horumar" class="hover:text-brown-500 dark:hover:text-brown-50 transition-colors">Horumarka</a>
+      <a href="#tabaruuc" class="hover:text-brown-500 dark:hover:text-brown-50 transition-colors">Tabaruuc</a>
+      <a href="#xiriir" class="hover:text-brown-500 dark:hover:text-brown-50 transition-colors">Nala soo Xiriir</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="#tabaruuc" class="hidden sm:inline-flex items-center rounded-full bg-brown-600 hover:bg-brown-700 text-white text-sm font-semibold px-4 py-2 transition-colors shadow-soft">
+        Hadda Tabaruuc
+      </a>
+      <button id="themeToggle" aria-label="Bedel u-muuqda mugdiga/iftiinka" class="w-10 h-10 grid place-items-center rounded-full border border-brown-300 dark:border-brown-700 text-brown-700 dark:text-brown-200 hover:bg-brown-100 dark:hover:bg-brown-800 transition-colors">
+        <svg id="iconSun" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="iconMoon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="top" class="relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="rise">
+      <p class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-widest text-brown-500 dark:text-brown-300 uppercase">
+        <span class="w-6 h-px bg-brown-400"></span> Mashruuc Ballaarin — Masjid Al-Nuur
+      </p>
+      <h1 class="mt-4 text-4xl sm:text-5xl font-bold leading-[1.15] text-brown-800 dark:text-brown-50">
+        Guri Ibaado oo la Weyneeyo, Ummad oo Kobcaysa
+      </h1>
+      <p class="mt-5 text-brown-700/90 dark:text-brown-200/90 text-base sm:text-lg leading-relaxed max-w-lg">
+        Masjidkeenu hadda wuxuu ku yaal qiyaas aad u yar oo aan ku filnayn tirada salaadleyda. Waxaan qorshaynaynaa in laga dhigo <strong class="text-brown-600 dark:text-brown-300">laba dabaq</strong>, dhererkiisana lagu daro. Qarashka guud waa <strong class="text-brown-600 dark:text-brown-300">$50,000</strong> — shacabka Somaliland oo dhan waxaan ugu baaqaynaa inay ku biiraan tabaruuca, si kasta oo yar ha ahaadee.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="#tabaruuc" class="inline-flex items-center gap-2 rounded-full bg-brown-600 hover:bg-brown-700 text-white font-semibold px-6 py-3.5 transition-colors shadow-soft dark:shadow-softDark">
+          Hadda Tabaruuc
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 12h15"/></svg>
+        </a>
+        <a href="#mashruuca" class="inline-flex items-center gap-2 rounded-full border border-brown-400/60 dark:border-brown-600 text-brown-700 dark:text-brown-200 font-semibold px-6 py-3.5 hover:bg-brown-100 dark:hover:bg-brown-800 transition-colors">
+          Eeg Mashruuca
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+        <div>
+          <p class="font-display text-2xl font-bold text-brown-600 dark:text-brown-300">1 → 2</p>
+          <p class="text-xs text-brown-600/80 dark:text-brown-300/70 mt-1">Dabaqyada</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl font-bold text-brown-600 dark:text-brown-300">3x</p>
+          <p class="text-xs text-brown-600/80 dark:text-brown-300/70 mt-1">Awoodda Salaadleyda</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl font-bold text-brown-600 dark:text-brown-300">$50K</p>
+          <p class="text-xs text-brown-600/80 dark:text-brown-300/70 mt-1">Bajetka Loo Baahan Yahay</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero illustration: now vs future -->
+    <div class="relative rise" style="animation-delay:0.15s">
+      <div class="arch-frame bg-brown-100 dark:bg-panel border border-brown-200 dark:border-brown-800 p-6 sm:p-10 shadow-soft dark:shadow-softDark">
+        <div class="flex justify-center gap-1.5 mb-6">
+          <button data-view="now" class="viewTab is-active text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full transition-colors">Hadda</button>
+          <button data-view="future" class="viewTab text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full transition-colors">Mustaqbalka</button>
+        </div>
+
+        <svg id="viewNow" viewBox="0 0 320 260" class="w-full h-auto">
+          <rect x="30" y="150" width="260" height="90" rx="4" class="fill-brown-200 dark:fill-brown-800"/>
+          <path d="M140 150 V110 C140 90 180 90 180 110 V150 Z" class="fill-brown-300 dark:fill-brown-700"/>
+          <rect x="155" y="60" width="10" height="34" class="fill-brown-400"/>
+          <circle cx="160" cy="58" r="5" class="fill-brown-500"/>
+          <rect x="55" y="175" width="26" height="40" rx="13" class="fill-brown-50 dark:fill-brown-900"/>
+          <rect x="239" y="175" width="26" height="40" rx="13" class="fill-brown-50 dark:fill-brown-900"/>
+          <rect x="145" y="195" width="30" height="45" class="fill-brown-500"/>
+          <text x="160" y="255" text-anchor="middle" class="fill-brown-600 dark:fill-brown-300" font-size="13" font-weight="700" font-family="Manrope">1 Dabaq · ~200 Salaadle</text>
+        </svg>
+
+        <svg id="viewFuture" viewBox="0 0 320 260" class="w-full h-auto hidden">
+          <rect x="30" y="110" width="260" height="130" rx="4" class="fill-brown-300 dark:fill-brown-700"/>
+          <rect x="30" y="150" width="260" height="4" class="fill-brown-500/50 dark:fill-brown-900/50"/>
+          <path d="M132 110 V55 C132 30 188 30 188 55 V110 Z" class="fill-brown-400 dark:fill-brown-600"/>
+          <rect x="153" y="10" width="14" height="46" class="fill-brown-500"/>
+          <circle cx="160" cy="8" r="7" class="fill-brown-600 dark:fill-brown-300"/>
+          <rect x="45" y="130" width="22" height="30" rx="11" class="fill-brown-50 dark:fill-brown-900"/>
+          <rect x="253" y="130" width="22" height="30" rx="11" class="fill-brown-50 dark:fill-brown-900"/>
+          <rect x="45" y="175" width="22" height="30" rx="11" class="fill-brown-50 dark:fill-brown-900"/>
+          <rect x="253" y="175" width="22" height="30" rx="11" class="fill-brown-50 dark:fill-brown-900"/>
+          <rect x="145" y="200" width="30" height="40" class="fill-brown-600"/>
+          <text x="160" y="255" text-anchor="middle" class="fill-brown-700 dark:fill-brown-200" font-size="13" font-weight="700" font-family="Manrope">2 Dabaq · 600+ Salaadle</text>
+        </svg>
+      </div>
+      <p class="text-center text-xs text-brown-500 dark:text-brown-400 mt-3">Sawir tusaale ah oo muujinaya qorshaha ballaarinta</p>
+    </div>
+  </div>
+
+  <div class="dome-divider"></div>
+</section>
+
+<!-- ===================== MASHRUUCA (About / Why) ===================== -->
+<section id="mashruuca" class="bg-brown-50 dark:bg-panel py-16 sm:py-20">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <p class="text-xs font-bold tracking-widest text-brown-500 dark:text-brown-400 uppercase mb-3">Sababta</p>
+    <h2 class="text-3xl sm:text-4xl font-bold text-brown-800 dark:text-brown-50 max-w-2xl">Waa Maxay Baahida Ballaarinta?</h2>
+    <p class="mt-4 text-brown-700/90 dark:text-brown-200/80 max-w-2xl leading-relaxed">
+      Masjid Al-Nuur wuxuu adeegayaa xaafad si joogto ah u kordhaysa, laakiin dhismihiisu weli waa mid aad u yar. Salaadaha Jimcaha iyo Ramadaanka, dad badan ayaa ku qasbanaada inay ku tukadaan dibedda. Ballaarintu waxay noqon doontaa hal dabaq oo lagu daray, dhererna la kordhinayo si masjidku muuqaal weyn u yeesho.
+    </p>
+
+    <div class="mt-10 grid sm:grid-cols-3 gap-5">
+      <div class="arch-card bg-paper dark:bg-night border border-brown-200 dark:border-brown-800 p-6 pt-10 text-center">
+        <div class="w-11 h-11 mx-auto mb-4 grid place-items-center rounded-full bg-brown-600 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-brown-800 dark:text-brown-50">Laba Dabaq</h3>
+        <p class="text-sm text-brown-600/80 dark:text-brown-300/70 mt-2">Dabaqa hoose iyo kan sare oo labaduba loogu talagalay salaadda.</p>
+      </div>
+      <div class="arch-card bg-paper dark:bg-night border border-brown-200 dark:border-brown-800 p-6 pt-10 text-center">
+        <div class="w-11 h-11 mx-auto mb-4 grid place-items-center rounded-full bg-brown-600 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20V4M6 10l6-6 6 6"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-brown-800 dark:text-brown-50">Dherer Lagu Daray</h3>
+        <p class="text-sm text-brown-600/80 dark:text-brown-300/70 mt-2">Minaaraddu way sarraysaa, dhismuhuna muuqaal cusub buu yeeshaa.</p>
+      </div>
+      <div class="arch-card bg-paper dark:bg-night border border-brown-200 dark:border-brown-800 p-6 pt-10 text-center">
+        <div class="w-11 h-11 mx-auto mb-4 grid place-items-center rounded-full bg-brown-600 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-8a4 4 0 110 8 4 4 0 010-8zM17 8a4 4 0 110 6M7 8a4 4 0 100 6"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg text-brown-800 dark:text-brown-50">Saddex Jibbaar Awood</h3>
+        <p class="text-sm text-brown-600/80 dark:text-brown-300/70 mt-2">Waxaa la filayaa in awoodda salaadleyda ay noqoto 600+.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HORUMARKA / DASHBOARD ===================== -->
+<section id="horumar" class="py-16 sm:py-24">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-xl mx-auto">
+      <p class="text-xs font-bold tracking-widest text-brown-500 dark:text-brown-400 uppercase mb-3">Xaaladda Tabaruucyada</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-brown-800 dark:text-brown-50">Horumarka Ilaa Hadda</h2>
+    </div>
+
+    <div class="mt-10 max-w-2xl mx-auto arch-card bg-brown-600 dark:bg-brown-700 text-white p-8 pt-14 shadow-soft dark:shadow-softDark">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-brown-100/80">La Ururiyay</p>
+          <p id="raisedAmount" class="font-display text-4xl sm:text-5xl font-bold mt-1">$0</p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs uppercase tracking-wider text-brown-100/80">Bartilmaameedka</p>
+          <p class="font-display text-2xl font-bold mt-1">$50,000</p>
+        </div>
+      </div>
+
+      <div class="w-full h-3 rounded-full bg-white/20 overflow-hidden">
+        <div id="progressBar" class="h-full bg-white rounded-full transition-all duration-700" style="width:0%"></div>
+      </div>
+
+      <div class="flex flex-wrap justify-between gap-3 mt-4 text-sm">
+        <span id="progressPercent" class="font-semibold">0% la gaadhay</span>
+        <span id="remainingAmount" class="text-brown-100/90">$50,000 ayaa hadhay</span>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-white/20 flex items-center gap-2 text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-8a4 4 0 110 8 4 4 0 010-8z"/></svg>
+        <span id="donorCount">0 qof ayaa tabaruucay</span>
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-brown-500 dark:text-brown-400 mt-4 max-w-md mx-auto">
+      Fiiro gaar ah: tirakoobkani wuxuu la socdaa tabaruucyada la geliyay browser-kan. Si loo daabaco isku-geyn dhammaystiran oo dadka oo dhan la wadaagaan, waxa loo baahan yahay database.
+    </p>
+  </div>
+
+  <div class="dome-divider flip mt-16"></div>
+</section>
+
+<!-- ===================== TABARUUC FORM ===================== -->
+<section id="tabaruuc" class="bg-brown-50 dark:bg-panel py-16 sm:py-24">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 grid lg:grid-cols-5 gap-10">
+
+    <div class="lg:col-span-2">
+      <p class="text-xs font-bold tracking-widest text-brown-500 dark:text-brown-400 uppercase mb-3">Ka Qeyb Qaado</p>
+      <h2 class="text-3xl font-bold text-brown-800 dark:text-brown-50">Samee Tabaruucaaga</h2>
+      <p class="mt-4 text-brown-700/90 dark:text-brown-200/80 leading-relaxed">
+        Wax kastoo aad bixiso, yaraantiisa ha ahaatee, wuxuu gacan ka geystaa in masjidku noqdo mid buuxiya baahida bulshada. Buuxi foomka, waana ku mahadsan tahay tallaabadan.
+      </p>
+
+      <div class="mt-8 space-y-4">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 mt-0.5 text-brown-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="text-sm text-brown-700/90 dark:text-brown-200/80">Qiimo kasta waa la aqbalaa — ma jiro qiimo ugu yar.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 mt-0.5 text-brown-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="text-sm text-brown-700/90 dark:text-brown-200/80">Fariinta waa ikhtiyaari — waxaad ku dari kartaa dua ama mahadnaq.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 mt-0.5 text-brown-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="text-sm text-brown-700/90 dark:text-brown-200/80">Kadib waxaad arki doontaa kaadhka horumarka oo cusbooneysiiyay.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-3">
+      <form id="donationForm" class="arch-card bg-paper dark:bg-night border border-brown-200 dark:border-brown-800 p-6 sm:p-8 pt-12 shadow-soft dark:shadow-softDark">
+
+        <div class="mb-5">
+          <label for="donorName" class="block text-sm font-semibold text-brown-700 dark:text-brown-200 mb-1.5">Magaca</label>
+          <input id="donorName" name="donorName" type="text" required placeholder="Tusaale: Xasan Maxamed"
+            class="w-full rounded-xl border border-brown-300 dark:border-brown-700 bg-paper dark:bg-panel px-4 py-3 text-sm placeholder:text-brown-400 dark:placeholder:text-brown-500 focus:border-brown-500">
+        </div>
+
+        <div class="mb-5">
+          <label for="donorAmount" class="block text-sm font-semibold text-brown-700 dark:text-brown-200 mb-1.5">Qiimaha ($)</label>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" data-amount="10" class="chip text-xs font-bold px-3.5 py-2 rounded-full border border-brown-300 dark:border-brown-700 text-brown-700 dark:text-brown-200 hover:bg-brown-100 dark:hover:bg-brown-800 transition-colors">$10</button>
+            <button type="button" data-amount="25" class="chip text-xs font-bold px-3.5 py-2 rounded-full border border-brown-300 dark:border-brown-700 text-brown-700 dark:text-brown-200 hover:bg-brown-100 dark:hover:bg-brown-800 transition-colors">$25</button>
+            <button type="button" data-amount="50" class="chip text-xs font-bold px-3.5 py-2 rounded-full border border-brown-300 dark:border-brown-700 text-brown-700 dark:text-brown-200 hover:bg-brown-100 dark:hover:bg-brown-800 transition-colors">$50</button>
+            <button type="button" data-amount="100" class="chip text-xs font-bold px-3.5 py-2 rounded-full border border-brown-300 dark:border-brown-700 text-brown-700 dark:text-brown-200 hover:bg-brown-100 dark:hover:bg-brown-800 transition-colors">$100</button>
+            <button type="button" data-amount="250" class="chip text-xs font-bold px-3.5 py-2 rounded-full border border-brown-300 dark:border-brown-700 text-brown-700 dark:text-brown-200 hover:bg-brown-100 dark:hover:bg-brown-800 transition-colors">$250</button>
+          </div>
+          <input id="donorAmount" name="donorAmount" type="number" min="1" step="0.01" required placeholder="Geli qiime gaar ah"
+            class="w-full rounded-xl border border-brown-300 dark:border-brown-700 bg-paper dark:bg-panel px-4 py-3 text-sm placeholder:text-brown-400 dark:placeholder:text-brown-500 focus:border-brown-500">
+        </div>
+
+        <div class="mb-6">
+          <label for="donorMessage" class="block text-sm font-semibold text-brown-700 dark:text-brown-200 mb-1.5">Fariin <span class="font-normal text-brown-400">(ikhtiyaari)</span></label>
+          <textarea id="donorMessage" name="donorMessage" rows="3" placeholder="Dua, mahadnaq, ama farriin kooban..."
+            class="w-full rounded-xl border border-brown-300 dark:border-brown-700 bg-paper dark:bg-panel px-4 py-3 text-sm placeholder:text-brown-400 dark:placeholder:text-brown-500 focus:border-brown-500 resize-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full rounded-full bg-brown-600 hover:bg-brown-700 text-white font-bold py-3.5 transition-colors shadow-soft">
+          Dir Tabaruuca
+        </button>
+        <p id="formNote" class="text-xs text-center text-brown-500 dark:text-brown-400 mt-3">Foomkani wuxuu diiwaan galiyaa balan-qaad; lacag-bixinta rasmiga ah waxaa lagu dhammeystiraa xiriirka hoose.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RECENT DONORS ===================== -->
+<section class="py-16 sm:py-20">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8">
+    <h2 class="text-2xl font-bold text-brown-800 dark:text-brown-50 text-center mb-8">Tabaruucayaasha Dhawaan</h2>
+    <div id="donorList" class="donor-scroll space-y-3 max-h-80 overflow-y-auto pr-1">
+      <p id="donorEmpty" class="text-center text-sm text-brown-500 dark:text-brown-400 py-8">Wali ma jiro tabaruuc la diiwaan geliyay — noqo kan ugu horreeya!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT / FOOTER ===================== -->
+<footer id="xiriir" class="bg-brown-800 dark:bg-black text-brown-100 dark:text-brown-300">
+  <div class="dome-divider" style="--arch-bg:#3D2413;"></div>
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 grid sm:grid-cols-3 gap-10">
+    <div>
+      <span class="font-display text-xl font-bold text-white">Masjid Al-Nuur</span>
+      <p class="text-sm mt-3 text-brown-300/90 leading-relaxed">Guri ibaado ku yaal bulshada, oo hadda ku jira mashruuc ballaarin si loogu adeego dad badan.</p>
+    </div>
+    <div>
+      <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Nala Soo Xiriir</h4>
+      <ul class="text-sm space-y-2 text-brown-300/90">
+        <li>📍 [Ku dar goobta masjidka, Somaliland]</li>
+        <li>📞 [Ku dar lambarka taleefanka]</li>
+        <li>✉️ [Ku dar email-ka masjidka]</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Lacag-Bixin Toos ah</h4>
+      <ul class="text-sm space-y-2 text-brown-300/90">
+        <li>EVC Plus: [Ku dar lambarka]</li>
+        <li>Zaad: [Ku dar lambarka]</li>
+        <li>Xawaalad: [Ku dar magaca xawaaladda]</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-brown-700/60 dark:border-brown-900 py-5 text-center text-xs text-brown-400">
+    © <span id="year"></span> Masjid Al-Nuur — Dhammaan xuquuqda way dhowran yihiin.
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 transition-all duration-300 bg-brown-700 text-white text-sm font-semibold px-5 py-3 rounded-full shadow-soft z-50">
+  Mahadsanid! Tabaruucaaga waa la diiwaan geliyay.
+</div>
+
+<script>
+  // ============ CONFIG (admin can edit these) ============
+  const CONFIG = {
+    goal: 50000,        // Bartilmaameedka guud ($)
+    baseRaised: 0        // Lacagta hore loo ururiyay ee aan foomkan lagu gelin (haddii jirto)
+  };
+  const STORAGE_KEY = 'anur_donations';
+  const THEME_KEY = 'anur_theme';
+
+  // ============ THEME TOGGLE ============
+  const html = document.documentElement;
+  const iconSun = document.getElementById('iconSun');
+  const iconMoon = document.getElementById('iconMoon');
+
+  function applyTheme(theme){
+    if(theme === 'dark'){
+      html.classList.add('dark');
+      iconSun.classList.add('hidden');
+      iconMoon.classList.remove('hidden');
+    } else {
+      html.classList.remove('dark');
+      iconMoon.classList.add('hidden');
+      iconSun.classList.remove('hidden');
+    }
+  }
+
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const isDark = html.classList.contains('dark');
+    const next = isDark ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem(THEME_KEY, next);
+  });
+
+  // ============ HERO NOW / FUTURE TOGGLE ============
+  const viewNow = document.getElementById('viewNow');
+  const viewFuture = document.getElementById('viewFuture');
+  document.querySelectorAll('.viewTab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.viewTab').forEach(b => {
+        b.classList.remove('is-active','bg-brown-600','text-white');
+        b.classList.add('text-brown-600','dark:text-brown-300');
+      });
+      btn.classList.add('is-active','bg-brown-600','text-white');
+      btn.classList.remove('text-brown-600','dark:text-brown-300');
+      if(btn.dataset.view === 'now'){
+        viewNow.classList.remove('hidden');
+        viewFuture.classList.add('hidden');
+      } else {
+        viewFuture.classList.remove('hidden');
+        viewNow.classList.add('hidden');
+      }
+    });
+  });
+  // set initial active tab style
+  document.querySelector('.viewTab[data-view="now"]').classList.add('bg-brown-600','text-white');
+
+  // ============ AMOUNT QUICK-SELECT CHIPS ============
+  const donorAmountInput = document.getElementById('donorAmount');
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      donorAmountInput.value = chip.dataset.amount;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('bg-brown-600','text-white','border-brown-600'));
+      chip.classList.add('bg-brown-600','text-white','border-brown-600');
+    });
+  });
+  donorAmountInput.addEventListener('input', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('bg-brown-600','text-white','border-brown-600'));
+  });
+
+  // ============ DATA / DASHBOARD ============
+  function getDonations(){
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch(e){
+      return [];
+    }
+  }
+  function saveDonations(list){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+  function formatUSD(n){
+    return new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', maximumFractionDigits: 0 }).format(n);
+  }
+
+  function renderDashboard(){
+    const donations = getDonations();
+    const totalFromForm = donations.reduce((sum, d) => sum + Number(d.amount || 0), 0);
+    const raised = CONFIG.baseRaised + totalFromForm;
+    const remaining = Math.max(CONFIG.goal - raised, 0);
+    const percent = Math.min(Math.round((raised / CONFIG.goal) * 100), 100);
+
+    document.getElementById('raisedAmount').textContent = formatUSD(raised);
+    document.getElementById('remainingAmount').textContent = `${formatUSD(remaining)} ayaa hadhay`;
+    document.getElementById('progressPercent').textContent = `${percent}% la gaadhay`;
+    document.getElementById('progressBar').style.width = `${percent}%`;
+    document.getElementById('donorCount').textContent = `${donations.length} qof ayaa tabaruucay`;
+  }
+
+  function renderDonorList(){
+    const donations = getDonations().slice().reverse();
+    const list = document.getElementById('donorList');
+    const empty = document.getElementById('donorEmpty');
+
+    list.querySelectorAll('.donor-item').forEach(el => el.remove());
+
+    if(donations.length === 0){
+      empty.classList.remove('hidden');
+      return;
+    }
+    empty.classList.add('hidden');
+
+    donations.slice(0, 20).forEach(d => {
+      const item = document.createElement('div');
+      item.className = 'donor-item rise flex items-start justify-between gap-4 bg-brown-50 dark:bg-panel border border-brown-200 dark:border-brown-800 rounded-xl px-4 py-3';
+      item.innerHTML = `
+        <div class="min-w-0">
+          <p class="font-semibold text-brown-800 dark:text-brown-50 text-sm truncate">${escapeHTML(d.name)}</p>
+          ${d.message ? `<p class="text-xs text-brown-600/80 dark:text-brown-300/70 mt-0.5">${escapeHTML(d.message)}</p>` : ''}
+        </div>
+        <span class="flex-shrink-0 font-display font-bold text-brown-600 dark:text-brown-300 text-sm">${formatUSD(d.amount)}</span>
+      `;
+      list.appendChild(item);
+    });
+  }
+
+  function escapeHTML(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // ============ FORM SUBMIT ============
+  const form = document.getElementById('donationForm');
+  const toast = document.getElementById('toast');
+  let toastTimer;
+
+  function showToast(message){
+    toast.textContent = message;
+    toast.classList.remove('translate-y-24','opacity-0');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('translate-y-24','opacity-0');
+    }, 3200);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('donorName').value.trim();
+    const amount = parseFloat(document.getElementById('donorAmount').value);
+    const message = document.getElementById('donorMessage').value.trim();
+
+    if(!name || !amount || amount <= 0){
+      showToast('Fadlan buuxi magaca iyo qiime sax ah.');
+      return;
+    }
+
+    const donations = getDonations();
+    donations.push({ name, amount, message, date: new Date().toISOString() });
+    saveDonations(donations);
+
+    renderDashboard();
+    renderDonorList();
+    showToast(`Mahadsanid ${name}! Waxaad tabaruuctay ${formatUSD(amount)}.`);
+
+    form.reset();
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('bg-brown-600','text-white','border-brown-600'));
+
+    document.getElementById('horumar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ============ INIT ============
+  document.getElementById('year').textContent = new Date().getFullYear();
+  renderDashboard();
+  renderDonorList();
+</script>
+
+</body>
+</html>
